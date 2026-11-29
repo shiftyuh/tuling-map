@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+      "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    background: #eef2f6;
+    color: #1c1c1e;
+  }
+}
+
+/* Apple Maps Glassmorphism surface */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 12px 36px rgba(15, 23, 42, 0.1),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.apple-glass-dark {
+  background: rgba(28, 28, 30, 0.78);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Subtle custom scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 147, 0.35);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(142, 142, 147, 0.55);
+}
+
+/* Custom Apple-style map marker */
+@keyframes tulingRadar {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.88;
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes tulingFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.tuling-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tuling-pin:hover {
+  transform: translateY(-4px) scale(1.07);
+  z-index: 260;
+}
+.tuling-pin-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.28),
+    0 0 0 2.5px rgba(255, 255, 255, 0.96);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.tuling-pin-index {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+.tuling-pin-stem {
+  width: 3px;
+  height: 9px;
+  border-radius: 999px;
+  margin-top: 1px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+.tuling-pin-anchor {
+  position: relative;
+  width: 11px;
+  height: 11px;
+}
+.tuling-pin-dot {
+  position: relative;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+}
+.tuling-pin-pulse,
+.tuling-pin-pulse-2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 1;
+}
+.tuling-pin-selected {
+  z-index: 300;
+}
+.tuling-pin-selected .tuling-pin-badge {
+  transform: scale(1.2);
+  padding: 6px 13px 6px 7px;
+  font-size: 13.5px;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.36),
+    0 0 0 3.5px #ffffff,
+    0 0 0 7px var(--pin-glow, rgba(0, 122, 255, 0.35));
+  animation: tulingFloat 2.1s ease-in-out infinite;
+}
+.tuling-pin-selected .tuling-pin-stem {
+  height: 12px;
+}
+.tuling-pin-selected .tuling-pin-dot {
+  width: 13px;
+  height: 13px;
+  border-width: 3px;
+}
+.tuling-pin-selected .tuling-pin-pulse {
+  animation: tulingRadar 1.7s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+.tuling-pin-selected .tuling-pin-pulse-2 {
+  animation: tulingRadar 1.7s cubic-bezier(0.2, 0.8, 0.4, 1) 0.75s infinite;
+}
+
+/* Route segment midpoint distance & transport capsule on map */
+.tuling-route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #1c1c1e;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1.5px solid var(--seg-color, #007aff);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.tuling-route-pill:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.24);
+}
+.tuling-route-pill-dark {
+  background: rgba(28, 28, 30, 0.92);
+  color: #f4f4f5;
+}
+.tuling-route-pill-sep {
+  opacity: 0.4;
+}
+.tuling-route-pill-note {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+/* Apple Photos style Footprint marker */
+.tuling-fp-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tuling-fp-pin:hover {
+  transform: translateY(-5px) scale(1.08);
+  z-index: 260;
+}
+.tuling-fp-photo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.3), 0 0 0 1.5px rgba(16, 185, 129, 0.7);
+}
+.tuling-fp-label {
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.94);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+}
+.tuling-fp-selected .tuling-fp-photo {
+  transform: scale(1.22);
+  box-shadow:
+    0 12px 28px rgba(16, 185, 129, 0.45),
+    0 0 0 3.5px #ffffff,
+    0 0 0 7px rgba(16, 185, 129, 0.35);
+}

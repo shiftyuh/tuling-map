@@ -1,0 +1,23 @@
+{
+  "name": "tuling-map",
+  "version": "0.1.0",
+  "private": true,
+  "description": "图灵 (TuLing) — 苹果地图质感的自托管 AI 旅游规划、万能 MCP 沙盒与足迹地图软件",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @tuling/server --filter @tuling/web dev",
+    "dev:server": "pnpm --filter @tuling/server dev",
+    "dev:web": "pnpm --filter @tuling/web dev",
+    "dev:desktop": "pnpm --filter @tuling/desktop tauri:dev",
+    "build": "pnpm --filter @tuling/shared --filter @tuling/server --filter @tuling/web build",
+    "build:desktop": "pnpm --filter @tuling/desktop tauri:build",
+    "typecheck": "pnpm --filter @tuling/shared --filter @tuling/server --filter @tuling/web typecheck",
+    "test": "pnpm --filter @tuling/shared test"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

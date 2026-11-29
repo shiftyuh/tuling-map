@@ -1,0 +1,15 @@
+# 适用于 1Panel / Docker Compose 一键部署图灵后端到你的 24 小时服务器
+services:
+  tuling-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: tuling-server
+    restart: unless-stopped
+    ports:
+      - "3456:3456"
+    volumes:
+      - ./server-data:/app/apps/server/data
+    environment:
+      - PORT=3456
+      - HOST=0.0.0.0

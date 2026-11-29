@@ -1,0 +1,20 @@
+FROM node:24-alpine
+
+WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@10 --activate
+
+COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/shared/package.json ./packages/shared/
+COPY apps/server/package.json ./apps/server/
+
+RUN pnpm install --filter @tuling/server...
+
+COPY packages/shared ./packages/shared
+COPY apps/server ./apps/server
+
+ENV HOST=0.0.0.0
+ENV PORT=3456
+EXPOSE 3456
+
+VOLUME ["/app/apps/server/data"]
+CMD ["pnpm", "--filter", "@tuling/server", "start"]

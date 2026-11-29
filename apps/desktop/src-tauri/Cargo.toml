@@ -1,0 +1,18 @@
+[package]
+name = "tuling-map"
+version = "0.1.0"
+description = "图灵 (TuLing) — 苹果地图质感的 AI 旅游规划与足迹地图软件"
+authors = ["TuLing"]
+edition = "2021"
+
+[lib]
+name = "tuling_map_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
